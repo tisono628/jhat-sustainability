@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDGsへの取り組み | 株式会社JHAT / hotel MONday</title>
+  <meta name="description" content="JHATは「世界の人々の交流を深め、幸せで平和な世の中作りに貢献する」ことを企業理念に掲げ、持続可能な社会の実現に向けたさまざまな活動を推進しています。">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       CSS Variables — カラーパレット・フォント定義
+       ============================================================ */
+    :root {
+      --color-primary:    #1A1A1A;
+      --color-white:      #FFFFFF;
+      --color-accent:     #2E8B57;
+      --color-accent-light: #3da068;
+      --color-bg-alt:     #F5F5F0;
+      --color-text:       #333333;
+      --color-text-muted: #666666;
+      --color-green-light: #EAF4EE;
+
+      --font-jp:    "Noto Sans JP", "Hiragino Sans", sans-serif;
+      --font-en:    "Cormorant Garamond", serif;
+
+      --section-pad: 100px 0;
+      --container:   1160px;
+      --radius:      4px;
+      --transition:  0.6s ease-out;
+    }
+
+    /* ============================================================
+       Reset & Base
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-jp);
+      color: var(--color-text);
+      background: var(--color-white);
+      line-height: 1.8;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--color-accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ============================================================
+       Utility
+       ============================================================ */
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .section-label {
+      font-family: var(--font-en);
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+    .section-body {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--color-text);
+    }
+    .section-body p + p { margin-top: 1em; }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       Header
+       ============================================================ */
+    #site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--color-primary);
+      height: 64px;
+      display: flex;
+      align-items: center;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .header-logo {
+      font-family: var(--font-en);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--color-white);
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+    .header-logo span {
+      font-size: 11px;
+      font-family: var(--font-jp);
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.6);
+      display: block;
+      margin-top: 1px;
+    }
+    .header-nav {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .header-nav a {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .header-nav a:hover { color: var(--color-white); }
+
+    /* ============================================================
+       Hero Section
+       ============================================================ */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--color-primary);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      /* 画像差し替え: images/hero_bg.jpg */
+      background-image: url('images/hero_bg.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.35;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: var(--color-white);
+      padding: 0 24px;
+      max-width: 800px;
+    }
+    .hero-en {
+      font-family: var(--font-en);
+      font-size: clamp(13px, 1.5vw, 16px);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--color-accent-light);
+      display: block;
+      margin-bottom: 20px;
+    }
+    .hero-title {
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      margin-bottom: 32px;
+    }
+    .hero-lead {
+      font-size: clamp(14px, 1.5vw, 16px);
+      line-height: 2;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 40px;
+    }
+    .hero-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--color-accent);
+      margin: 0 auto 40px;
+    }
+    .hero-sub {
+      font-size: 13px;
+      line-height: 2;
+      color: rgba(255,255,255,0.65);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.5);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .hero-scroll::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 48px;
+      background: rgba(255,255,255,0.3);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* SDGs説明 */
+    .sdgs-intro {
+      background: var(--color-bg-alt);
+      padding: 56px 0;
+      border-bottom: 1px solid #e0e0d8;
+    }
+    .sdgs-intro-inner {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .sdgs-wheel {
+      flex-shrink: 0;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: conic-gradient(
+        #E5243B 0deg 21.2deg,
+        #DDA63A 21.2deg 42.4deg,
+        #4C9F38 42.4deg 63.5deg,
+        #C5192D 63.5deg 84.7deg,
+        #FF3A21 84.7deg 105.9deg,
+        #26BDE2 105.9deg 127.1deg,
+        #FCC30B 127.1deg 148.2deg,
+        #A21942 148.2deg 169.4deg,
+        #FD6925 169.4deg 190.6deg,
+        #DD1367 190.6deg 211.8deg,
+        #FD9D24 211.8deg 232.9deg,
+        #BF8B2E 232.9deg 254.1deg,
+        #3F7E44 254.1deg 275.3deg,
+        #0A97D9 275.3deg 296.5deg,
+        #56C02B 296.5deg 317.6deg,
+        #00689D 317.6deg 338.8deg,
+        #19486A 338.8deg 360deg
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+    .sdgs-wheel-inner {
+      width: 60px;
+      height: 60px;
+      background: var(--color-white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-align: center;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+    }
+    .sdgs-intro-text {
+      flex: 1;
+    }
+    .sdgs-intro-text h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+    .sdgs-intro-text p {
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--color-text-muted);
+    }
+
+    /* ============================================================
+       SDGs Badge
+       ============================================================ */
+    .sdgs-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .sdgs-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      color: var(--color-white);
+      font-size: 11px;
+      font-weight: 700;
+      flex-direction: column;
+      line-height: 1.1;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .sdgs-badge .badge-num {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .sdgs-badge .badge-label {
+      font-size: 7px;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    /* SDGs colors */
+    .sdg-3  { background: #4C9F38; }
+    .sdg-5  { background: #FF3A21; }
+    .sdg-7  { background: #FCC30B; color: #1A1A1A; }
+    .sdg-8  { background: #A21942; }
+    .sdg-12 { background: #BF8B2E; }
+    .sdg-13 { background: #3F7E44; }
+    .sdg-14 { background: #0A97D9; }
+    .sdg-16 { background: #00689D; }
+
+    /* ============================================================
+       Section — 共通レイアウト
+       ============================================================ */
+    .initiative-section {
+      padding: var(--section-pad);
+    }
+    .initiative-section:nth-child(even) {
+      background: var(--color-bg-alt);
+    }
+    .initiative-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    /* 偶数セクション: テキスト左・画像右 */
+    .initiative-section.reverse .initiative-inner {
+      direction: rtl;
+    }
+    .initiative-section.reverse .initiative-inner > * {
+      direction: ltr;
+    }
+
+    .initiative-image {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+    .initiative-image img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      transition: transform 0.8s ease;
+    }
+    .initiative-image:hover img {
+      transform: scale(1.03);
+    }
+
+    .initiative-text {}
+
+    /* 効果リスト */
+    .effect-list {
+      list-style: none;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .effect-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--color-text);
+      line-height: 1.7;
+    }
+    .effect-list li::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    /* ============================================================
+       数値ハイライトカード
+       ============================================================ */
+    .stat-card {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      background: var(--color-primary);
+      color: var(--color-white);
+      border-radius: var(--radius);
+      padding: 24px 32px;
+      margin-top: 28px;
+    }
+    .stat-card .stat-num {
+      font-family: var(--font-en);
+      font-size: clamp(44px, 5vw, 60px);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--color-accent-light);
+      letter-spacing: -0.01em;
+    }
+    .stat-card .stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      margin-top: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================================
+       Section 7: Green Key
+       ============================================================ */
+    #green-key {
+      background: var(--color-green-light);
+      padding: var(--section-pad);
+      border-top: 2px solid var(--color-accent);
+      border-bottom: 2px solid var(--color-accent);
+    }
+    .green-key-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .green-key-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    .green-key-icon {
+      width: 160px;
+      height: 160px;
+      background: var(--color-accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px rgba(46,139,87,0.3);
+    }
+    .green-key-icon svg {
+      width: 80px;
+      height: 80px;
+      fill: var(--color-white);
+    }
+    .green-key-badge-text {
+      text-align: center;
+    }
+    .green-key-badge-text .badge-title {
+      font-family: var(--font-en);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--color-accent);
+      letter-spacing: 0.1em;
+    }
+    .green-key-badge-text .badge-sub {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      margin-top: 4px;
+    }
+    .green-key-cert-label {
+      display: inline-block;
+      background: var(--color-accent);
+      color: var(--color-white);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      padding: 6px 16px;
+      border-radius: 2px;
+      margin-bottom: 16px;
+    }
+
+    /* ============================================================
+       Section 8: Closing Hero
+       ============================================================ */
+    #closing {
+      position: relative;
+      padding: 140px 0;
+      background: var(--color-primary);
+      overflow: hidden;
+      text-align: center;
+    }
+    .closing-bg {
+      position: absolute;
+      inset: 0;
+      /* 画像差し替え: images/closing_bg.jpg */
+      background-image: url('images/closing_bg.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.2;
+    }
+    .closing-content {
+      position: relative;
+      z-index: 1;
+      color: var(--color-white);
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .closing-en {
+      font-family: var(--font-en);
+      font-size: 13px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-accent-light);
+      display: block;
+      margin-bottom: 24px;
+    }
+    .closing-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 32px;
+      letter-spacing: 0.04em;
+    }
+    .closing-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--color-accent);
+      margin: 0 auto 32px;
+    }
+    .closing-body {
+      font-size: 15px;
+      line-height: 2;
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* ============================================================
+       Footer
+       ============================================================ */
+    #site-footer {
+      background: var(--color-primary);
+      color: rgba(255,255,255,0.5);
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-logo {
+      font-family: var(--font-en);
+      font-size: 18px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.08em;
+    }
+    .footer-copy {
+      font-size: 11px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================================
+       Page-top button
+       ============================================================ */
+    .page-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 48px;
+      height: 48px;
+      background: var(--color-primary);
+      color: var(--color-white);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.3s, background 0.3s;
+      z-index: 999;
+      text-decoration: none;
+    }
+    .page-top.show { opacity: 1; }
+    .page-top:hover { background: var(--color-accent); text-decoration: none; }
+    .page-top svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+    /* ============================================================
+       Muslim Friendly Link
+       ============================================================ */
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-accent);
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--color-accent);
+      padding-bottom: 2px;
+      transition: opacity 0.3s;
+    }
+    .cta-link:hover { opacity: 0.7; text-decoration: none; }
+    .cta-link svg { width: 14px; height: 14px; }
+
+    /* ============================================================
+       Responsive
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .initiative-inner,
+      .green-key-inner {
+        gap: 48px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root { --section-pad: 72px 0; }
+
+      .header-nav { display: none; }
+
+      .initiative-inner,
+      .green-key-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 0 24px;
+      }
+      .initiative-section.reverse .initiative-inner {
+        direction: ltr;
+      }
+      .initiative-image img { height: 280px; }
+
+      .sdgs-intro-inner {
+        flex-direction: column;
+        padding: 0 24px;
+        text-align: center;
+      }
+
+      .container { padding: 0 24px; }
+      .header-inner { padding: 0 24px; }
+      .footer-inner { padding: 0 24px; }
+      .closing-content { padding: 0 24px; }
+
+      .green-key-inner {
+        grid-template-columns: 1fr;
+      }
+      .green-key-badge { order: -1; }
+
+      .page-top { bottom: 20px; right: 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: 32px; }
+      .stat-card .stat-num { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       Header
+       ============================================================ -->
+  <header id="site-header" role="banner">
+    <div class="header-inner">
+      <a href="https://hotel-monday.com/" class="header-logo" aria-label="hotel MONday トップページへ">
+        hotel MONday
+        <span>株式会社JHAT</span>
+      </a>
+      <nav aria-label="ページ内ナビゲーション">
+        <ul class="header-nav">
+          <li><a href="#section-linen">リネン交換</a></li>
+          <li><a href="#section-amenity">アメニティ</a></li>
+          <li><a href="#section-energy">節電・節水</a></li>
+          <li><a href="#section-diversity">ダイバーシティ</a></li>
+          <li><a href="#section-recycle">忘れ物は資源</a></li>
+          <li><a href="#section-muslim">ムスリム対応</a></li>
+          <li><a href="#green-key">Green Key</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ============================================================
+         Section 0: Hero
+         ============================================================ -->
+    <section id="hero" aria-label="ヒーロー">
+      <!-- 画像差し替え: images/hero_bg.jpg -->
+      <div class="hero-bg" role="img" aria-label="ホテル外観・自然をイメージした背景"></div>
+      <div class="hero-content">
+        <span class="hero-en fade-in">Sustainability Initiatives</span>
+        <h1 class="hero-title fade-in">SDGsへの取り組み</h1>
+        <div class="hero-divider fade-in"></div>
+        <p class="hero-lead fade-in">
+          JHATは「世界の人々の交流を深め、幸せで平和な世の中作りに貢献する」ことを<br>
+          企業理念に掲げ、持続可能な社会の実現に向けたさまざまな活動を推進しています。
+        </p>
+        <p class="hero-sub fade-in">
+          私たちはホテル事業を通じて日本の魅力を国内外へ発信し、<br>
+          地域経済の活性化や多様な人材の活躍支援、そして環境保全にも積極的に取り組んでいます。<br>
+          単なるサービス提供にとどまらず、企業として「社会の一員」としての責任を果たしながら、<br>
+          未来世代へ誇れる事業を築いていくことを目指しています。
+        </p>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">Scroll</div>
+    </section>
+
+    <!-- SDGs説明バー -->
+    <div class="sdgs-intro" aria-label="SDGsについて">
+      <div class="sdgs-intro-inner fade-in">
+        <div class="sdgs-wheel" aria-hidden="true">
+          <div class="sdgs-wheel-inner">SDGs<br>17Goals</div>
+        </div>
+        <div class="sdgs-intro-text">
+          <h3>SDGs（持続可能な開発目標）とは</h3>
+          <p>
+            貧困や気候変動など、人類が直面するさまざまな課題を解決し、「持続可能な世界」を実現するために、
+            2030年までに達成すべき具体的な目標です。国連加盟193か国が合意した17の目標と169のターゲットで構成されています。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         Section 1: リネン交換の選択制
+         ============================================================ -->
+    <section id="section-linen" class="initiative-section" aria-labelledby="title-linen">
+      <div class="initiative-inner">
+        <!-- 画像左・テキスト右 -->
+        <div class="initiative-image fade-in">
+          <!-- 画像差し替え: images/linen.jpg -->
+          <img
+            src="images/linen.jpg"
+            alt="ホテルの清潔な白いリネン・ベッドメイキングのイメージ"
+            loading="lazy"
+            width="580"
+            height="420"
+          >
+        </div>
+        <div class="initiative-text fade-in">
+          <div class="sdgs-badges" aria-label="関連するSDGs目標">
+            <span class="sdgs-badge sdg-7" title="目標7: エネルギーをみんなに そしてクリーンに">
+              <span class="badge-num">7</span>
+              <span class="badge-label">ENERGY</span>
+            </span>
+            <span class="sdgs-badge sdg-13" title="目標13: 気候変動に具体的な対策を">
+              <span class="badge-num">13</span>
+              <span class="badge-label">CLIMATE</span>
+            </span>
+          </div>
+          <span class="section-label">Linen Exchange</span>
+          <h2 class="section-title" id="title-linen">リネン交換の選択制</h2>
+          <div class="section-body">
+            <p>
+              お客様に対し、客室のシーツ・枕カバー・タオル等のリネン交換を毎日実施するかを
+              選択いただく制度を導入しています。
+              希望されないお客様には交換を控えるようご協力をお願いしています。
+            </p>
+          </div>
+          <ul class="effect-list" aria-label="取り組みの効果">
+            <li>水資源の節約：洗濯に使用される大量の水の使用を削減</li>
+            <li>エネルギー・洗剤使用量の削減：洗濯・乾燥・アイロンにかかる資源使用の抑制</li>
+            <li>CO₂排出量の削減：クリーニング工程で発生するエネルギー由来のCO₂排出の削減</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Section 2: 使い捨てアメニティの削減
+         ============================================================ -->
+    <section id="section-amenity" class="initiative-section reverse" aria-labelledby="title-amenity">
+      <div class="initiative-inner">
+        <!-- テキスト左・画像右（reverseクラスで制御） -->
+        <div class="initiative-image fade-in">
+          <!-- 画像差し替え: images/amenity.jpg -->
+          <img
+            src="images/amenity.jpg"
+            alt="エコアメニティ・アメニティバーのイメージ"
+            loading="lazy"
+            width="580"
+            height="420"
+          >
+        </div>
+        <div class="initiative-text fade-in">
+          <div class="sdgs-badges" aria-label="関連するSDGs目標">
+            <span class="sdgs-badge sdg-12" title="目標12: つくる責任 つかう責任">
+              <span class="badge-num">12</span>
+              <span class="badge-label">CONSUME</span>
+            </span>
+            <span class="sdgs-badge sdg-14" title="目標14: 海の豊かさを守ろう">
+              <span class="badge-num">14</span>
+              <span class="badge-label">OCEAN</span>
+            </span>
+          </div>
+          <span class="section-label">Amenity Reduction</span>
+          <h2 class="section-title" id="title-amenity">使い捨てアメニティの削減</h2>
+          <div class="section-body">
+            <p>
+              歯ブラシ・カミソリなどの使い捨てアメニティの客室常設を廃止し、
+              フロント設置の「アメニティバー」にて必要な分だけ提供しています。
+              客室内シャンプー類は詰め替え式ディスペンサーに切り替え、
+              木製やバイオマスプラスチックなど、環境に配慮したアメニティへの移行を推進しています。
+            </p>
+          </div>
+          <ul class="effect-list" aria-label="取り組みの効果">
+            <li>プラスチックごみの削減</li>
+            <li>海洋汚染防止への貢献</li>
+            <li>製造・輸送に伴うCO₂排出の抑制</li>
+          </ul>
+          <div class="stat-card" aria-label="プラスチック削減実績">
+            <span class="stat-num">29<small style="font-size:0.5em">%</small></span>
+            <span class="stat-label">プラスチック削減 — ムギの廃棄部分由来の生物資源を含有</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Section 3: 節電・節水設備の導入
+         ============================================================ -->
+    <section id="section-energy" class="initiative-section" aria-labelledby="title-energy">
+      <div class="initiative-inner">
+        <!-- 画像左・テキスト右 -->
+        <div class="initiative-image fade-in">
+          <!-- 画像差し替え: images/led.jpg -->
+          <img
+            src="images/led.jpg"
+            alt="LED照明・節水設備のイメージ"
+            loading="lazy"
+            width="580"
+            height="420"
+          >
+        </div>
+        <div class="initiative-text fade-in">
+          <div class="sdgs-badges" aria-label="関連するSDGs目標">
+            <span class="sdgs-badge sdg-7" title="目標7: エネルギーをみんなに そしてクリーンに">
+              <span class="badge-num">7</span>
+              <span class="badge-label">ENERGY</span>
+            </span>
+            <span class="sdgs-badge sdg-13" title="目標13: 気候変動に具体的な対策を">
+              <span class="badge-num">13</span>
+              <span class="badge-label">CLIMATE</span>
+            </span>
+          </div>
+          <span class="section-label">Energy &amp; Water Saving</span>
+          <h2 class="section-title" id="title-energy">節電・節水設備の導入</h2>
+          <div class="section-body">
+            <p>
+              館内照明（客室・廊下・ロビー等）をLED照明に順次切り替えています。
+              節水型シャワーやトイレ設備を導入し、従来比で20〜50％の節水効果を実現。
+              客室・バックヤードにて節電・節水の呼びかけを徹底し、スタッフの意識向上を図っています。
+            </p>
+          </div>
+          <ul class="effect-list" aria-label="取り組みの効果">
+            <li>エネルギー消費の抑制とCO₂排出削減</li>
+            <li>電気・水道使用量の削減によるコストダウン</li>
+            <li>設備の長寿命化とメンテナンスコストの軽減</li>
+          </ul>
+          <div class="stat-card" aria-label="節水効果実績">
+            <span class="stat-num">20<small style="font-size:0.45em">〜</small>50<small style="font-size:0.5em">%</small></span>
+            <span class="stat-label">節水効果 — 節水型シャワー・トイレ設備の導入により実現</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Section 4: ダイバーシティ採用
+         ============================================================ -->
+    <section id="section-diversity" class="initiative-section reverse" aria-labelledby="title-diversity">
+      <div class="initiative-inner">
+        <!-- テキスト左・画像右 -->
+        <div class="initiative-image fade-in">
+          <!-- 画像差し替え: images/diversity.jpg -->
+          <img
+            src="images/diversity.jpg"
+            alt="多様なスタッフが働くホテルフロントのイメージ"
+            loading="lazy"
+            width="580"
+            height="420"
+          >
+        </div>
+        <div class="initiative-text fade-in">
+          <div class="sdgs-badges" aria-label="関連するSDGs目標">
+            <span class="sdgs-badge sdg-5" title="目標5: ジェンダー平等を実現しよう">
+              <span class="badge-num">5</span>
+              <span class="badge-label">GENDER</span>
+            </span>
+            <span class="sdgs-badge sdg-8" title="目標8: 働きがいも経済成長も">
+              <span class="badge-num">8</span>
+              <span class="badge-label">WORK</span>
+            </span>
+          </div>
+          <span class="section-label">Diversity &amp; Inclusion</span>
+          <h2 class="section-title" id="title-diversity">ダイバーシティ採用</h2>
+          <div class="section-body">
+            <p>
+              外国籍スタッフの積極採用により、多言語対応・異文化理解の強化を進めています。
+              育児・介護をしながら働けるよう、時短勤務・休暇制度を整備。
+              性別に関係なく、実力や意欲に応じたキャリア形成支援（女性管理職の登用など）にも
+              取り組んでいます。
+            </p>
+          </div>
+          <ul class="effect-list" aria-label="取り組みの効果">
+            <li>多様な人材によるサービスの柔軟性と対応力の向上</li>
+            <li>誰もが安心して働き続けられる職場づくり</li>
+            <li>採用力・定着率向上による人材確保の安定化</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Section 5: 忘れ物は資源
+         ============================================================ -->
+    <section id="section-recycle" class="initiative-section" aria-labelledby="title-recycle">
+      <div class="initiative-inner">
+        <!-- 画像左・テキスト右 -->
+        <div class="initiative-image fade-in">
+          <!-- 画像差し替え: images/recycle.jpg -->
+          <img
+            src="images/recycle.jpg"
+            alt="意思表示カード・リサイクル・リユースのイメージ"
+            loading="lazy"
+            width="580"
+            height="420"
+          >
+        </div>
+        <div class="initiative-text fade-in">
+          <div class="sdgs-badges" aria-label="関連するSDGs目標">
+            <span class="sdgs-badge sdg-12" title="目標12: つくる責任 つかう責任">
+              <span class="badge-num">12</span>
+              <span class="badge-label">CONSUME</span>
+            </span>
+          </div>
+          <span class="section-label">Lost &amp; Found as Resource</span>
+          <h2 class="section-title" id="title-recycle">忘れ物は資源</h2>
+          <div class="section-body">
+            <p>
+              hotel MONdayグループは、株式会社ECOMMITと連携し、全国30施設で
+              忘れ物・残置物のリユース・リサイクルを開始しました。
+            </p>
+            <p>
+              インバウンド急増による忘れ物の増加や保管スペース不足、
+              廃棄物増加といった課題を解決する取り組みです。
+            </p>
+            <p>
+              客室に「意思表示カード」を設置し、宿泊客が不要になった衣類などを明示。
+              ECOMMITが回収・選別し、国内外で再流通させます。
+              これにより、ホテルの負担軽減と廃棄物削減を同時に実現しています。
+            </p>
+          </div>
+          <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top: 28px;">
+            <div class="stat-card" aria-label="リユース・リサイクル率">
+              <span class="stat-num">98<small style="font-size:0.4em">%以上</small></span>
+              <span class="stat-label">リユース・リサイクル率（ECOMMIT社実績）</span>
+            </div>
+            <div class="stat-card" aria-label="全国展開数">
+              <span class="stat-num">30<small style="font-size:0.4em">施設</small></span>
+              <span class="stat-label">全国展開数</span>
+            </div>
+          </div>
+          <p style="font-size:13px; color:var(--color-text-muted); margin-top:16px; line-height:1.8;">
+            本取り組みはCO₂削減量などの見える化にも対応し、
+            「旅を通じて世界をより良くする」という理念のもと、循環型社会への貢献を目指します。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Section 6: ムスリムフレンドリー対応サービス
+         ============================================================ -->
+    <section id="section-muslim" class="initiative-section reverse" aria-labelledby="title-muslim">
+      <div class="initiative-inner">
+        <!-- テキスト左・画像右 -->
+        <div class="initiative-image fade-in">
+          <!-- 画像差し替え: images/muslim_friendly.jpg -->
+          <img
+            src="https://placehold.co/580x420/1A1A1A/FFFFFF?text=Muslim+Friendly"
+            alt="礼拝セット・ムスリムフレンドリーサービスのイメージ"
+            loading="lazy"
+            width="580"
+            height="420"
+          >
+        </div>
+        <div class="initiative-text fade-in">
+          <div class="sdgs-badges" aria-label="関連するSDGs目標">
+            <span class="sdgs-badge sdg-3" title="目標3: すべての人に健康と福祉を">
+              <span class="badge-num">3</span>
+              <span class="badge-label">HEALTH</span>
+            </span>
+            <span class="sdgs-badge sdg-16" title="目標16: 平和と公正をすべての人に">
+              <span class="badge-num">16</span>
+              <span class="badge-label">PEACE</span>
+            </span>
+          </div>
+          <span class="section-label">Muslim-Friendly Service</span>
+          <h2 class="section-title" id="title-muslim">ムスリムフレンドリー対応サービス</h2>
+          <div class="section-body">
+            <p>
+              2025年11月より、多様な文化や信仰に寄り添うムスリムフレンドリー対応サービスを
+              本格導入します。
+            </p>
+            <p>
+              全施設で礼拝マットやキブラコンパスを含む礼拝セットを無料レンタルするほか、
+              「MONday Apart」施設ではハラール食材調理専用の調理器具セットも提供。
+            </p>
+            <p>
+              ハラール認証ではなく、「多様な価値観に寄り添うホテル」としての
+              ブランド価値強化を目指します。
+            </p>
+          </div>
+          <a href="https://hotel-monday.com/muslim_friendly/" class="cta-link" target="_blank" rel="noopener noreferrer" aria-label="ムスリムフレンドリーのご案内ページへ（新しいタブで開く）">
+            ムスリムフレンドリーのご案内
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Section 7: Green Key認証取得
+         ============================================================ -->
+    <section id="green-key" aria-labelledby="title-greenkey">
+      <div class="green-key-inner">
+        <div class="green-key-badge fade-in">
+          <div class="green-key-icon" aria-hidden="true">
+            <!-- Green Key アイコン（鍵のシルエット） -->
+            <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="30" cy="30" r="18" fill="none" stroke="white" stroke-width="5"/>
+              <line x1="43" y1="43" x2="68" y2="68" stroke="white" stroke-width="5" stroke-linecap="round"/>
+              <line x1="58" y1="58" x2="58" y2="68" stroke="white" stroke-width="5" stroke-linecap="round"/>
+              <line x1="65" y1="62" x2="72" y2="62" stroke="white" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="green-key-badge-text">
+            <div class="badge-title">Green Key</div>
+            <div class="badge-sub">国際サステナビリティ認証</div>
+          </div>
+        </div>
+        <div class="initiative-text fade-in">
+          <span class="green-key-cert-label">CERTIFIED</span>
+          <span class="section-label">International Certification</span>
+          <h2 class="section-title" id="title-greenkey">認証取得ホテル — Green Key</h2>
+          <div class="section-body">
+            <p>
+              このたびGRAND MONday 銀座は、国際的なサステナビリティ認証
+              「Green Key（グリーンキー）」を取得しました。
+            </p>
+            <p>
+              環境負荷の低減はもちろん、お客様により快適で責任ある滞在をご提供するため、
+              省エネルギーや廃棄物削減、地域との連携など、多様な取り組みを進めています。
+            </p>
+            <p>
+              Green Keyが定める厳しい基準を満たすことで、
+              私たちの活動が国際的に認められたことを大変誇りに思います。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Section 8: 今後の展望（クロージング）
+         ============================================================ -->
+    <section id="closing" aria-labelledby="title-closing">
+      <!-- 画像差し替え: images/closing_bg.jpg -->
+      <div class="closing-bg" role="img" aria-label="ホテルのラウンジや街並みをイメージした背景"></div>
+      <div class="closing-content fade-in">
+        <span class="closing-en">Future Vision</span>
+        <h2 class="closing-title" id="title-closing">今後の展望</h2>
+        <div class="closing-divider"></div>
+        <div class="closing-body">
+          <p>
+            JHATは、目先の利益だけでなく、<br>
+            地域・社会・地球環境との共存共栄を見据えた長期的な経営を続けてまいります。
+          </p>
+          <p style="margin-top:1.5em;">
+            今後もホテルという「交流の場」を通じて、<br>
+            持続可能でより豊かな未来づくりに貢献していきます。
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       Footer
+       ============================================================ -->
+  <footer id="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-logo">hotel MONday</div>
+      <p class="footer-copy">&copy; 2025 JHAT Co., Ltd. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Page Top Button -->
+  <a href="#hero" class="page-top" id="page-top" aria-label="ページトップへ戻る">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </a>
+
+  <!-- ============================================================
+       JavaScript — Intersection Observer + Page Top
+       ============================================================ -->
+  <script>
+    // Fade-in on scroll
+    (function() {
+      var elements = document.querySelectorAll('.fade-in');
+      if (!elements.length) return;
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      elements.forEach(function(el) {
+        observer.observe(el);
+      });
+
+      // Hero elements: trigger immediately after load
+      var heroEls = document.querySelectorAll('#hero .fade-in');
+      setTimeout(function() {
+        heroEls.forEach(function(el, i) {
+          setTimeout(function() {
+            el.classList.add('visible');
+          }, i * 150);
+        });
+      }, 200);
+    })();
+
+    // Page top button visibility
+    (function() {
+      var btn = document.getElementById('page-top');
+      if (!btn) return;
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 400) {
+          btn.classList.add('show');
+        } else {
+          btn.classList.remove('show');
+        }
+      }, { passive: true });
+    })();
+  </script>
+
+</body>
+</html>
